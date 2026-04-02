@@ -54,15 +54,7 @@ export default function VerificationEmail({ username, otp }: VerificationEmailPr
             If you did not request this code, please ignore this email.
           </Text>
         </Row>
-        {/* Optional: Aap button bhi add kar sakte hain */}
-        {/* <Row>
-          <Button
-            href={`http://localhost:3000/verify/${username}`}
-            style={{ color: '#fff', backgroundColor: '#000', padding: '10px 20px', borderRadius: '5px' }}
-          >
-            Verify Account
-          </Button>
-        </Row> */}
+      
       </Section>
     </Html>
   );

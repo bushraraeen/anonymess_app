@@ -10,7 +10,7 @@ export async function GET(request: Request) {
     const session = await auth();
     const _user: User = session?.user as User;
 
-    // Check if session exists
+
     if (!session || !_user) {
         return Response.json(
             { success: false, message: "Not Authenticated" },
@@ -18,19 +18,18 @@ export async function GET(request: Request) {
         );
     }
 
-    // Safely convert string ID to Mongoose ObjectId
-    // NextAuth sometimes uses .id and sometimes ._id
+
     const userId = new mongoose.Types.ObjectId(_user.id || (_user as any)._id);
 
     try {
         const user = await UserModel.aggregate([
             { $match: { _id: userId } }, 
-            { $unwind: { path: "$messages", preserveNullAndEmptyArrays: true } }, // 👈 Fix: Khali messages par crash nahi hoga
+            { $unwind: { path: "$messages", preserveNullAndEmptyArrays: true } }, 
             { $sort: { "messages.createdAt": -1 } }, 
             { $group: { _id: "$_id", messages: { $push: "$messages" } } } 
         ]);
 
-        // Agar user hi nahi mila (rare case if session exists)
+       
         if (!user || user.length === 0) {
             return Response.json(
                 { success: false, message: "User not found" },
@@ -38,7 +37,7 @@ export async function GET(request: Request) {
             );
         }
 
-        // Agar messages khali hain (unwind fix ke baad empty array aayega)
+     
         const userMessages = user[0].messages[0] === null ? [] : user[0].messages;
 
         return Response.json(

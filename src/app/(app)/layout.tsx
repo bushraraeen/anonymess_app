@@ -11,7 +11,7 @@ export default async function AppLayout({ children }: RootLayoutProps) {
       <main className="flex-grow">
         {children}
       </main>
-      {/* Aap yahan ek Footer bhi add kar sakti hain baad mein */}
+      
     </div>
   );
 }

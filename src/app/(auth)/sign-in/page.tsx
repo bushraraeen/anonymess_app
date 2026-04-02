@@ -6,11 +6,11 @@ import * as z from 'zod'
 import { signIn } from 'next-auth/react'
 import { signInSchema } from '@/schemas/signInSchema'
 import { useRouter } from "next/navigation"
-import { toast } from "sonner" // ✅ Sonner use kar rahe hain
+import { toast } from "sonner" 
 import { useState } from "react"
 import Link from "next/link"
 
-// Shadcn UI Imports
+
 import { Button } from "@/components/ui/button"
 import {
   Form,
@@ -28,7 +28,7 @@ export default function SignInPage() {
   const [isSubmitting, setIsSubmitting] = useState(false)
   const router = useRouter()
 
-  // 1. Form Initialization
+
   const form = useForm<z.infer<typeof signInSchema>>({
     resolver: zodResolver(signInSchema),
     defaultValues: {
@@ -37,7 +37,7 @@ export default function SignInPage() {
     },
   })
 
-  // 2. Submit Handler
+
   const onSubmit = async (data: z.infer<typeof signInSchema>) => {
     setIsSubmitting(true)
     
@@ -49,7 +49,7 @@ export default function SignInPage() {
 
     if (result?.error) {
       setIsSubmitting(false)
-      // Custom error messages
+ 
       if (result.error === 'CredentialsSignin') {
         toast.error("Login Failed! Check your email/password")
       } else {

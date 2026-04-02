@@ -7,7 +7,7 @@ export async function POST(req: Request) {
     const { userInput } = await req.json().catch(() => ({}));
     const apiKey = process.env.GOOGLE_GENERATIVE_AI_API_KEY;
 
-    // Stable v1 URL for Gemini
+  
     const url = `https://generativelanguage.googleapis.com/v1/models/gemini-1.5-flash:generateContent?key=${apiKey}`;
 
     const response = await fetch(url, {
@@ -24,16 +24,16 @@ export async function POST(req: Request) {
 
     const data = await response.json();
 
-    // Agar AI se data mil gaya toh use return karo
+
     if (data.candidates?.[0]?.content?.parts?.[0]?.text) {
       return NextResponse.json({ text: data.candidates[0].content.parts[0].text.trim() });
     }
 
-    // Agar AI response mein error hai toh catch block handle karega
+  
     throw new Error("AI Fallback Triggered");
 
   } catch (error) {
-    // Resume Safe Fallbacks - Ye humesha 3 questions dikhayenge
+
     const fallbackOptions = [
       "What's your biggest dream in life?||Coffee or tea person?||Your favorite travel destination?",
       "What is a secret talent you have?||If you could meet any celebrity, who?||Best advice you ever got?",
@@ -41,7 +41,7 @@ export async function POST(req: Request) {
      
     ];
 
-    // Randomly pick one set to keep it dynamic
+    
     const randomFallback = fallbackOptions[Math.floor(Math.random() * fallbackOptions.length)];
     
     return NextResponse.json({ text: randomFallback });

@@ -29,15 +29,15 @@ export default function MessageCard({ message, onMessageDelete }: MessageCardPro
   
   const handleDeleteConfirm = async () => {
    try {
-    // MongoDB ki ID ko string mein convert kar rahe hain bina 'as string' use kiye
+   
    const messageId = message._id.toString();
 
-// URL mein check karein ki koi extra space ya typo toh nahi
+
 const response = await axios.delete(`/api/delete-message/${messageId}`);
     
     toast.success(response.data.message || "Message deleted");
     
-    // Yahan bhi ab clean call hogi
+   
     onMessageDelete(messageId);
     
   } catch (error) {
@@ -57,7 +57,7 @@ const response = await axios.delete(`/api/delete-message/${messageId}`);
           </CardTitle>
         </div>
 
-        {/* --- Delete Button with Alert Dialog --- */}
+    
         <AlertDialog>
           <AlertDialogTrigger asChild>
             <Button 

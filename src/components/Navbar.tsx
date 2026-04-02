@@ -15,7 +15,7 @@ function Navbar() {
     <nav className="sticky top-0 z-50 w-full border-b border-white/10 bg-neutral-950/75 backdrop-blur-md">
       <div className="container mx-auto flex justify-between items-center p-4 md:px-8">
         
-        {/* Logo Section */}
+       
         <Link href="/" className="flex items-center gap-2 group">
           <div className="bg-blue-600 p-1.5 rounded-lg group-hover:rotate-12 transition-transform">
             <MessageSquare className="w-6 h-6 text-white" fill="currentColor" />
@@ -25,7 +25,7 @@ function Navbar() {
           </span>
         </Link>
 
-        {/* Action Buttons */}
+     
         <div className="flex items-center gap-4">
           {session ? (
             <div className="flex items-center gap-3 md:gap-6">

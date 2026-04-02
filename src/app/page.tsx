@@ -6,8 +6,8 @@ import { Button } from '@/components/ui/button'
 import Navbar from '@/components/Navbar'
 import messages from '@/messages.json'
 import Autoplay from "embla-carousel-autoplay"
-import { motion } from "framer-motion" // Animations ke liye
-import { Mail, ShieldCheck, Zap } from 'lucide-react' // Unique Icons
+import { motion } from "framer-motion" 
+import { Mail, ShieldCheck, Zap } from 'lucide-react' 
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import {
   Carousel,
@@ -21,10 +21,9 @@ export default function Home() {
       <Navbar />
       
       <main className="flex-grow flex flex-col items-center justify-center px-6 md:px-24 py-20 relative overflow-hidden">
-        {/* Background Decoration (Unique touch) */}
+    
         <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full h-full bg-[radial-gradient(circle_at_center,_var(--tw-gradient-stops))] from-blue-900/20 via-transparent to-transparent -z-10" />
 
-        {/* Hero Section with Animation */}
         <motion.section 
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
@@ -42,14 +41,14 @@ export default function Home() {
           </p>
         </motion.section>
 
-        {/* --- Carousel Section with Glow Effect --- */}
+   
         <motion.div 
           initial={{ opacity: 0, scale: 0.9 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ delay: 0.2 }}
           className="relative w-full max-w-lg md:max-w-2xl mb-16"
         >
-          {/* Outer Glow */}
+       
           <div className="absolute -inset-1 bg-gradient-to-r from-blue-600 to-cyan-600 rounded-xl blur opacity-25 group-hover:opacity-50 transition duration-1000"></div>
           
           <Carousel
@@ -81,7 +80,7 @@ export default function Home() {
           </Carousel>
         </motion.div>
 
-        {/* Feature Highlights */}
+   
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-16 w-full max-w-5xl">
           <FeatureCard 
             icon={<ShieldCheck className="w-6 h-6 text-green-400" />} 
@@ -100,7 +99,7 @@ export default function Home() {
           />
         </div>
 
-        {/* CTA Button */}
+       
         <Link href="/sign-up">
           <Button className="bg-white text-black hover:bg-gray-200 px-10 py-7 text-lg font-bold rounded-full transition-all shadow-[0_0_20px_rgba(255,255,255,0.3)]">
             Create Your Profile Now
@@ -115,7 +114,7 @@ export default function Home() {
   )
 }
 
-// Sub-component for features
+
 function FeatureCard({ icon, title, desc }: { icon: React.ReactNode, title: string, desc: string }) {
   return (
     <div className="p-6 rounded-2xl bg-white/5 border border-white/10 hover:border-white/20 transition-colors">

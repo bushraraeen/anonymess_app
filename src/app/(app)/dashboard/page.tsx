@@ -41,7 +41,7 @@ export default function UserDashboard() {
   const fetchAcceptMessages = useCallback(async () => {
     setIsSwitchLoading(true);
     try {
-      // NOTE: Status check ke liye hum GET request use karte hain
+     
       const response = await axios.get('/api/accept-messages');
       setValue('acceptMessages', !!response.data.isAcceptingMessages);
     } catch (error) {
@@ -136,10 +136,10 @@ export default function UserDashboard() {
     ? 'bg-slate-900 border-slate-800 shadow-lg' 
     : 'bg-white border-gray-200 shadow-sm'      
 }`}>
-           {/* --- Toggle Section Fix --- */}
+           
 <div className="flex items-center justify-between p-4 bg-white rounded-2xl border border-gray-200 shadow-sm transition-all">
   <div className="flex items-center gap-4">
-    {/* Switch with explicit borders and visible off-state */}
+ 
     <Switch
       checked={acceptMessages}
       onCheckedChange={handleSwitchChange}

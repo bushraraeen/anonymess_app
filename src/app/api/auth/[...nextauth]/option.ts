@@ -3,7 +3,7 @@ import { NextAuthConfig } from "next-auth";
 import CredentialsProvider from "next-auth/providers/credentials";
 import bcrypt from "bcryptjs";
 import dbConnect from "@/lib/dbConnect";
-import UserModel from "@/app/model/User"; // Ensure path: @/model/User ya @/app/model/User
+import UserModel from "@/app/model/User"; 
 
 export const authOptions: NextAuthConfig = {
   providers: [
@@ -17,7 +17,7 @@ export const authOptions: NextAuthConfig = {
       async authorize(credentials: any): Promise<any> {
         await dbConnect();
         try {
-          // User ko dhoondo (Email ya Username dono se login allow hai)
+       
           const user = await UserModel.findOne({
             $or: [
               { email: credentials.identifier },
@@ -33,7 +33,7 @@ export const authOptions: NextAuthConfig = {
             throw new Error("Please verify your account before login");
           }
 
-          // Password check
+         
           const isPasswordCorrect = await bcrypt.compare(
             credentials.password,
             user.password
@@ -79,4 +79,4 @@ export const authOptions: NextAuthConfig = {
   },
 };
 
-// NextAuth v5 ke liye ye line sabse zaroori hai
+

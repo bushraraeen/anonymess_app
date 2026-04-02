@@ -1,6 +1,6 @@
 import { z } from "zod";
 
 export const signInSchema = z.object({
-  identifier: z.string(), // Isme hum email ya username dono accept kar rahe hain
+  identifier: z.string(), 
   password: z.string(),
 });

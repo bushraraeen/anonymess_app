@@ -30,13 +30,13 @@ export default function VerifyAccount() {
   const form = useForm<z.infer<typeof verifySchema>>({
     resolver: zodResolver(verifySchema),
     defaultValues: {
-      code: "123456" // ✅ Testing ke liye default value set kar di
+      code: "123456" 
     }
   })
 
   const onSubmit = async (data: z.infer<typeof verifySchema>) => {
     try {
-      // Endpoint ensure karein (pichle code mein aapne api/verify-code likha tha)
+     
       const response = await axios.post(`/api/verify-user`, {
         username: params.username,
         code: data.code
@@ -61,7 +61,7 @@ export default function VerifyAccount() {
         </CardHeader>
 
         <CardContent className="space-y-6">
-          {/* --- Unique Testing Info Box --- */}
+         
           <div className="bg-blue-500/10 border border-blue-500/30 p-4 rounded-xl text-center">
             <p className="text-blue-400 text-sm font-semibold uppercase tracking-wider mb-1">
               Demo Mode
@@ -83,7 +83,7 @@ export default function VerifyAccount() {
                   <FormItem className="w-full flex flex-col items-center">
                     <FormLabel className="text-gray-300 mb-2">6-Digit Verification Code</FormLabel>
                     <FormControl>
-                      {/* Shadcn InputOTP matching dark theme */}
+               
                       <InputOTP maxLength={6} {...field} className="text-white">
                         <InputOTPGroup className="gap-2">
                           <InputOTPSlot index={0} className="bg-neutral-800 border-white/20 rounded-md w-12 h-12 text-lg" />

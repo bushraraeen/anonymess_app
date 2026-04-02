@@ -22,14 +22,14 @@ export async function DELETE(
   }
 
   try {
-    // FIX: User ID session mein 'id' ya '_id' ho sakti hai
+   
     const userId = _user.id || (_user as any)._id;
 
     const updateResult = await UserModel.updateOne(
-      { _id: userId }, // Yahan user ko dhoond rahe hain
+      { _id: userId }, 
       { 
         $pull: { 
-          messages: { _id: messageid } // Yahan message ko remove kar rahe hain
+          messages: { _id: messageid }
         } 
       }
     );

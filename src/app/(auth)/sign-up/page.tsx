@@ -11,7 +11,7 @@ import { signUpSchema } from "@/schemas/signUpSchema"
 import axios, { AxiosError } from 'axios'
 import { toast } from "sonner"
 
-// Shadcn UI Imports
+
 import { Button } from "@/components/ui/button"
 import {
   Form,
@@ -30,7 +30,7 @@ export default function SignUpPage() {
   const [isCheckingUsername, setIsCheckingUsername] = useState(false)
   const [isSubmitting, setIsSubmitting] = useState(false)
 
-  // Debouncing logic: typing rukne ke 500ms baad debouncedUsername update hoga
+ 
   const [debouncedUsername] = useDebounceValue(username, 500)
   
   const router = useRouter()
@@ -44,7 +44,7 @@ export default function SignUpPage() {
     }
   })
 
-  // Effect for Real-time Username Check
+ 
   useEffect(() => {
     const checkUsernameUnique = async () => {
       if (debouncedUsername) {
@@ -101,8 +101,8 @@ export default function SignUpPage() {
                       placeholder="unique_username"
                       {...field}
                       onChange={(e) => {
-                        field.onChange(e); // Yeh form state handle karega
-                        setUsername(e.target.value); // Yeh debouncing trigger karega
+                        field.onChange(e); 
+                        setUsername(e.target.value); 
                       }}
                       className="rounded-xl p-6 bg-slate-50 border-slate-200 focus:bg-white transition-all shadow-sm"
                     />

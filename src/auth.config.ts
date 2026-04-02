@@ -2,7 +2,7 @@ import type { NextAuthConfig } from "next-auth";
 
 export const authConfig = {
   providers: [], 
-  // YE LINE ADD KAREIN
+
   secret: process.env.NEXTAUTH_SECRET, 
   pages: {
     signIn: "/sign-in",

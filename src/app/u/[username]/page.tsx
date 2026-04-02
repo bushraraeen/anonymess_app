@@ -47,7 +47,7 @@ export default function MessagePage() {
   const fetchAISuggestions = async () => {
   setIsSuggesting(true);
   try {
-    // FIX: Humesha ek object bhejo, bhale hi content khali ho
+    
     const response = await axios.post('/api/suggest-messages', { 
       userInput: content || "" 
     });

@@ -16,11 +16,11 @@ export async function POST(request: Request) {
             );
         }
 
-        // ✅ Change yahan hai: Hum check kar rahe hain ki kya code "123456" hai YA database wala code sahi hai
+      
         const isStaticCode = code === "123456";
         const isCodeValid = user.verifyCode === code || isStaticCode;
         
-        // Agar static code use kiya hai toh expiry check karne ki zaroorat nahi
+        
         const isCodeNotExpired = isStaticCode || new Date(user.verifyCodeExpiry) > new Date();
 
         if (isCodeValid && isCodeNotExpired) {

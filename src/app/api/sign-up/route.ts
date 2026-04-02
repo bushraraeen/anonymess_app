@@ -22,7 +22,7 @@ export async function POST(request: Request) {
       );
     }
 
-    // 2. Check if email already exists
+  
     const existingUserByEmail = await UserModel.findOne({ email });
     const verifyCode = Math.floor(100000 + Math.random() * 900000).toString();
 
@@ -33,7 +33,7 @@ export async function POST(request: Request) {
           { status: 400 }
         );
       } else {
-        // Email exists but not verified - Update password and code
+      
         const hashedPassword = await bcrypt.hash(password, 10);
         existingUserByEmail.password = hashedPassword;
         existingUserByEmail.verifyCode = verifyCode;
@@ -41,7 +41,7 @@ export async function POST(request: Request) {
         await existingUserByEmail.save();
       }
     } else {
-      // 3. New User - Create fresh account
+   
       const hashedPassword = await bcrypt.hash(password, 10);
       const expiryDate = new Date();
       expiryDate.setHours(expiryDate.getHours() + 1);
@@ -60,7 +60,7 @@ export async function POST(request: Request) {
       await newUser.save();
     }
 
-    // 4. Send Verification Email
+   
     const emailResponse = await sendVerificationEmail(email, username, verifyCode);
 
     if (!emailResponse.success) {

@@ -2,7 +2,7 @@ import { auth } from "@/auth";
 import dbConnect from "@/lib/dbConnect";
 import UserModel from "@/app/model/User";
 
-// ✅ SAHI: Har method ke aage 'export' hona chahiye aur 'default' keyword kahin nahi hona chahiye
+
 export async function POST(request: Request) {
     await dbConnect();
     const session = await auth();
@@ -50,4 +50,3 @@ export async function GET(request: Request) {
     }
 }
 
-// ❌ GALAT: Neeche aisa kuch 'export default' mat likhna
