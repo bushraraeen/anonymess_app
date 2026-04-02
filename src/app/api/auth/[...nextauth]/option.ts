@@ -41,9 +41,8 @@ export const authOptions: NextAuthConfig = {
 
           if (isPasswordCorrect) {
             return user; 
-          } else {
-            throw new Error("Incorrect password");
-          }
+          } return null;
+          
         } catch (err: any) {
           throw new Error(err.message || "Auth failed");
         }
